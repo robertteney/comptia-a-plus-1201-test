@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA A+ Core 1 (220-1201) - Practice Test 1</title>
+    <style>
+        :root {
+            --pearson-blue: #00517c;
+            --pearson-light-blue: #eef7fc;
+            --dark-gray: #333333;
+            --light-gray: #f4f4f4;
+            --border-color: #cccccc;
+            --success-color: #2e7d32;
+            --fail-color: #c62828;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-gray);
+            background-color: #ffffff;
+        }
+
+        header {
+            background-color: var(--pearson-blue);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: bold;
+            border-bottom: 4px solid #f2a900;
+        }
+
+        .timer-box {
+            background-color: #ffffff;
+            color: var(--dark-gray);
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .start-screen-title {
+            color: var(--pearson-blue);
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        .start-screen-subtitle {
+            font-size: 18px;
+            text-align: center;
+            color: #444444;
+            max-width: 800px;
+            margin: 0 auto 35px auto;
+            line-height: 1.5;
+        }
+
+        .setup-parameters-box {
+            background-color: #f0f4f8;
+            border-radius: 6px;
+            padding: 25px 35px;
+            max-width: 680px;
+            margin: 0 auto 40px auto;
+            box-sizing: border-box;
+        }
+
+        .setup-parameters-box h2 {
+            margin-top: 0;
+            font-size: 19px;
+            color: #222222;
+            margin-bottom: 12px;
+        }
+
+        .setup-parameters-box ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333333;
+        }
+
+        .btn-center-container {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .start-btn {
+            background-color: #f2a900;
+            color: #000000;
+            font-size: 18px;
+            padding: 14px 45px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .start-btn:hover {
+            background-color: #e09d00;
+        }
+
+        .exam-interface {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            background: #ffffff;
+            margin-top: 20px;
+        }
+
+        .top-nav {
+            background-color: var(--pearson-light-blue);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .flag-btn {
+            background-color: #ffffff;
+            border: 1px solid #999999;
+            padding: 6px 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flag-btn.flagged {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .question-area {
+            padding: 35px;
+            min-height: 280px;
+        }
+
+        .question-meta {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .option-item:hover {
+            background-color: #fcfcfc;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 20px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .option-label input {
+            margin-right: 15px;
+            margin-top: 3px;
+            transform: scale(1.1);
+        }
+
+        .bottom-nav {
+            background-color: var(--light-gray);
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            background-color: #00517c;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .nav-btn:hover {
+            background-color: #003b5c;
+        }
+
+        .nav-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            color: #777777;
+        }
+
+        .submit-btn {
+            background-color: var(--success-color);
+        }
+        .submit-btn:hover {
+            background-color: #215025;
+        }
+
+        .dashboard-card {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .score-header {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .big-score {
+            font-size: 54px;
+            font-weight: 800;
+            color: #111111;
+        }
+
+        .status-badge {
+            font-size: 16px;
+            font-weight: bold;
+            padding: 5px 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .status-pass { background-color: #d4edda; color: var(--success-color); }
+        .status-fail { background-color: #f8d7da; color: var(--fail-color); }
+
+        .metric-line {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 15px;
+        }
+
+        .alert-banner {
+            background-color: #eef7fc;
+            border-left: 4px solid #00517c;
+            padding: 14px 20px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .domain-row {
+            margin-bottom: 20px;
+        }
+        .domain-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            background-color: #eaeaea;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background-color: #00517c;
+            height: 100%;
+            width: 0%;
+        }
+
+        .review-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 25px 0;
+        }
+        .review-item.incorrect {
+            border-left: 4px solid var(--fail-color);
+            padding-left: 20px;
+        }
+        .rationale-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid #eaeaea;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header id="exam-header" class="hidden">
+        <div>CompTIA A+ Core 1 (220-1201) — Practice Test 1</div>
+        <div class="timer-box" id="timer-display">90:00</div>
+    </header>
+
+    <div class="container">
+        <div id="start-screen">
+            <div class="start-screen-title">CompTIA A+ Core 1 (220-1201)</div>
+            <div class="start-screen-subtitle">
+                Welcome to Practice Test 1. This engine mimics the target domain distributions, item weights, and interface controls of a live performance examination.
+            </div>
+            
+            <div class="setup-parameters-box">
+                <h2>Exam Setup Parameters:</h2>
+                <ul>
+                    <li>Domain 1 (Mobile Devices): 13%</li>
+                    <li>Domain 2 (Networking): 23%</li>
+                    <li>Domain 3 (Hardware): 25%</li>
+                    <li>Domain 4 (Virtualization and Cloud Computing): 11%</li>
+                    <li>Domain 5 (Hardware and Network Troubleshooting): 28%</li>
+                    <li>Duration: 90 Minutes | Target Passing Score: 675 / 900</li>
+                </ul>
+            </div>
+
+            <div class="btn-center-container">
+                <button class="start-btn" onclick="startExamEngine()">Launch Exam</button>
+            </div>
+        </div>
+
+        <div id="exam-engine" class="exam-interface hidden">
+            <div class="top-nav">
+                <span id="question-counter">Question 1 of 80</span>
+                <button class="flag-btn" id="flag-toggle" onclick="toggleItemFlag()">
+                    <span>🏳</span> Flag for Review
+                </button>
+            </div>
+
+            <div class="question-area" id="active-question-zone"></div>
+
+            <div class="bottom-nav">
+                <button class="nav-btn" id="prev-btn" onclick="navigateItem(-1)">Previous</button>
+                <button class="nav-btn" id="review-map-btn" onclick="openReviewPanel()">Review Screen</button>
+                <button class="nav-btn" id="next-btn" onclick="navigateItem(1)">Next</button>
+            </div>
+        </div>
+
+        <div id="review-panel-screen" class="exam-interface hidden">
+            <div class="top-nav">
+                <div>
+                    <h2 style="margin:0 0 5px 0; font-size:18px;">Item Review Index</h2>
+                    <span style="color:#666; font-size:13px;">Verify all target entries prior to confirming formal processing submission.</span>
+                </div>
+            </div>
+            <div style="padding: 25px; max-height: 420px; overflow-y: auto;" id="review-matrix-container"></div>
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="exitReviewPanel()">Return to Quiz</button>
+                <button class="nav-btn submit-btn" onclick="processFinalSubmission()">Submit Exam</button>
+            </div>
+        </div>
+
+        <div id="results-screen" class="hidden">
+            <div class="dashboard-card">
+                <div class="score-header">
+                    <div class="big-score" id="scaled-score-val">0</div>
+                    <div id="pass-fail-badge" class="status-badge">FAILED</div>
+                </div>
+                <div class="metric-line">
+                    Practice scaled score: <span id="scaled-score-lbl">0</span> / 900 | Practice passing score: 675
+                </div>
+                <div class="metric-line" style="font-weight: bold;" id="raw-performance-lbl">
+                    Raw performance: 0.0 / 80.0 points (0%)
+                </div>
+                <div class="alert-banner">
+                    The fastest way to improve is to drill the lowest domain percentages and the repeated missed focus areas below.
+                </div>
+
+                <h3>Domain Performance</h3>
+                <div id="domain-performance-rows"></div>
+            </div>
+
+            <h2 style="margin-top: 40px; color:#222;">Detailed Item Evaluation (Incorrect Answers Only)</h2>
+            <div id="detailed-breakdown-container"></div>
+        </div>
+    </div>
+
+    <script>
+        const staticQuestionBank = [];
+
+        function addQ(domainId, dName, objTag, questionText, optionArr, correctIndex, explanationText) {
+            staticQuestionBank.push({
+                domain: domainId,
+                domainName: dName,
+                objective: objTag,
+                text: questionText,
+                options: optionArr,
+                keyIndex: correctIndex,
+                rationale: explanationText
+            });
+        }
+
+        // ==================== DOMAIN 1.0: MOBILE DEVICES (10 QUESTIONS) ====================
+        addQ(1, "1.0 Mobile Devices", "1.1 Hardware Replacement", "A technician is replacing a cracked screen on a high-end executive laptop. While reassembling the display bezel assembly, which component must be reconnected to internal wireless expansion cards to ensure cellular and Wi-Fi services work properly?", ["Wi-Fi antenna connectors", "Near-field communication scanner", "In-plane switching inverter module", "Digitizer bus interface strip"], 0, "The Wi-Fi antenna connectors and wires are routed through the display bezel to maximize signal clarity. Leaving them unattached will severely disrupt or drop wireless network availability.");
+        addQ(1, "1.0 Mobile Devices", "1.1 Hardware Replacement", "A mobile user reports that their laptop battery percentage drops from 100% to 10% within 30 minutes of un-docking. The battery casing shows no physical swelling or leakage. Which action should the technician take first?", ["Generate an OS-based battery health report", "Open the chassis and replace the DC-in jack power board", "Calibrate the liquid cooling distribution matrix pads", "Upgrade the laptop UEFI firmware baseline configuration"], 0, "Generating a battery diagnostics report is the fastest administrative way to view current capacity metrics versus original design limits before swapping hardware.");
+        addQ(1, "1.0 Mobile Devices", "1.2 Accessories and Connectivity", "An organization deploys corporate tablets to employees. The security posture requires data accessories to draw data across specialized physically keyed pins, rather than utilizing universal radio waves or standard Bluetooth pairings. Which connection method best matches this hardware layout requirement?", ["Proprietary physical dock connectors", "NFC short-range transceivers", "Cellular data transport links", "Bluetooth pairing matrices"], 0, "Physical pins on magnetic docking docks establish direct, unbroadcasted hardwired device link layers, meeting specific air-gap accessory demands.");
+        addQ(1, "1.0 Mobile Devices", "1.2 Accessories and Connectivity", "A user wants to mirror their mobile phone's video display directly onto a public conference room television screen over a distance of 15 feet without attaching any physical cabling. Which wireless accessory capability is required?", ["Miracast / wireless display pairing", "Near-field communication synchronization", "USB-C to HDMI adapter dongles", "Bluetooth audio headset connection profiles"], 0, "Wireless display projection options like Miracast or AirPlay utilize regional Wi-Fi signals to mirror data screens over local distances without structural cords.");
+        addQ(1, "1.0 Mobile Devices", "1.3 Network and Application Setup", "A field investigator is traveling internationally and installs a local identity document inside their phone's modern internal slots to gain wireless data access from a regional European carrier. What component did the investigator swap out?", ["Subscriber Identity Module (SIM / eSIM)", "Near-field communication smart badge", "Biometric authentication profile profile", "Mobile Device Management configuration wrapper"], 0, "A SIM card or electronic eSIM profile securely contains unique customer and network identification parameters required to register with cellular towers.");
+        addQ(1, "1.0 Mobile Devices", "1.3 Network and Application Setup", "An IT department configures a policy on corporate smart devices that automatically wipes all stored data if a device leaves the corporate campus boundaries without administrative authorization. What capability enables this control?", ["GPS / Location services geofencing", "Mobile Device Management application sandboxing", "Biometric facial recognition locking", "Data cap synchronization limitations"], 0, "Geofencing relies on location tracking services (GPS or cellular towers) to initiate administrative security tasks when a device leaves a defined zone.");
+        addQ(1, "1.0 Mobile Devices", "1.1 Hardware Replacement", "A technician wants to upgrade a mobile user's internal storage drive to improve read/write performance. The laptop is ultra-thin and has limited space inside the lower chassis. Which type of drive should the technician choose?", ["M.2 solid-state drive (SSD)", "3.5-inch hard disk drive (HDD)", "2.5-inch magnetic spindle drive", "SATA-to-USB modular adapter drive"], 0, "An M.2 format drive connects directly to modern internal slots and takes up minimal space, making it perfect for thin laptops.");
+        addQ(1, "1.0 Mobile Devices", "1.2 Accessories and Connectivity", "A traveler at an airport wants to share their phone's cellular internet connection with their corporate laptop so they can finish an online report. What feature should the traveler enable on their smartphone?", ["Hotspot / Tethering", "Near-field communication link", "Bluetooth pairing audio sync", "Airplane mode data isolation"], 0, "Tethering or enabling a personal hotspot allows a smartphone to share its cellular data connection with other devices over Wi-Fi, Bluetooth, or USB.");
+        addQ(1, "1.0 Mobile Devices", "1.3 Network and Application Setup", "A company wants to distribute custom business applications to field employees' smartphones while blocking them from downloading unapproved gaming apps. Which tool should the IT team use to manage these settings?", ["Mobile Device Management (MDM)", "Dynamic Host Configuration Protocol scopes", "Public cloud synchronization storage", "Advanced Encryption Standard firmware"], 0, "An MDM solution allows central IT departments to push corporate apps, enforce profiles, and restrict app store configurations on endpoints.");
+        addQ(1, "1.0 Mobile Devices", "1.2 Accessories and Connectivity", "A user wants to check out at a retail store by tapping their smartphone against a payment terminal. Which technology enables this short-range transaction capability?", ["Near-Field Communication (NFC)", "Bluetooth audio connection", "Wi-Fi local area network", "Cellular roaming registration"], 0, "NFC is a very short-range wireless technology that enables data transmission over a distance of a few centimeters, commonly used for digital payments.");
+
+        // ==================== DOMAIN 2.0: NETWORKING (18 QUESTIONS) ====================
+        addQ(2, "2.0 Networking", "2.1 Ports and Protocols", "A security administrator needs to block legacy, unsecure terminal management sessions across an organization's network perimeter firewalls. Which TCP port should be disabled to block this unsecure traffic?", ["Port 23 (Telnet)", "Port 22 (SSH)", "Port 53 (DNS)", "Port 443 (HTTPS)"], 0, "Telnet uses port 23 and transmits data in cleartext. Disabling it forces administrators to use secure alternatives like SSH on port 22.");
+        addQ(2, "2.0 Networking", "2.1 Ports and Protocols", "A technician is configuring an outbound email server for a local business. Which standard port should be opened on the firewall to allow the server to transmit outbound mail messages to external mail servers?", ["Port 25 (SMTP)", "Port 110 (POP3)", "Port 143 (IMAP)", "Port 389 (LDAP)"], 0, "SMTP (Simple Mail Transfer Protocol) handles outbound email transmission over port 25 across network domains.");
+        addQ(2, "2.0 Networking", "2.2 Wireless Networking", "An organization is deploying a wireless network across a newly built office floor. To minimize radio frequency interference from old 2.4GHz office microwaves and cordless phones, which frequency bands should the access points be configured to use?", ["5GHz and 6GHz bands", "900MHz spectrum bands", "2.4GHz regulatory bands exclusively", "High-frequency AM broadcast channels"], 0, "The 5GHz and 6GHz frequency bands provide higher channel capacity and face less signal crowding compared to the older 2.4GHz spectrum.");
+        addQ(2, "2.0 Networking", "2.3 Networked Host Services", "A desktop computer is unable to access websites by their domain names (e.g., example.com) but can connect normally if an administrator types the raw IP address directly into the browser. Which network service role is failing to respond?", ["Domain Name System (DNS)", "Dynamic Host Configuration Protocol (DHCP)", "Unified Threat Management (UTM) routing", "Network Time Protocol (NTP) syncing"], 0, "DNS translates human-readable domain names into the machine-readable IP addresses required to route network traffic.");
+        addQ(2, "2.0 Networking", "2.4 Configuration Concepts", "A technician wants to ensure that an internal office print server always receives the exact same IP address from the company's DHCP server whenever it boots up. Which feature should the technician configure?", ["DHCP Reservation", "DHCP Lease duration limit", "DNS Canonical Name (CNAME) record", "Exclusion pool scope assignment"], 0, "A DHCP reservation maps a specific hardware MAC address to a permanent IP address, ensuring consistent assignment without configuring static IPs locally.");
+        addQ(2, "2.0 Networking", "2.4 Configuration Concepts", "An organization wants to prevent external servers from spoofing its brand domain name in email messages. They publish a text record in their public DNS zone that defines all valid outbound mail server IP addresses. Which framework did they configure?", ["Sender Policy Framework (SPF)", "Domain Name System Security Extensions (DNSSEC)", "DHCP Scope Exclusion parameters", "Syslog server reporting filters"], 0, "SPF allows domain owners to publish an authorized list of mail server IPs, helping receiving systems detect and block forged sender addresses.");
+        addQ(2, "2.0 Networking", "2.5 Networking Hardware Devices", "A company wants to connect multiple desktop workstations together within a local office building so they can communicate at high speeds and share resources. Which hardware device should be used as the central connection point?", ["Network Switch", "Cable Modem", "Optical Network Terminal (ONT)", "Loopback Plug Adapter"], 0, "A switch connects local host devices together at Layer 2, using physical MAC addresses to forward data packets efficiently within a local area network.");
+        addQ(2, "2.0 Networking", "2.5 Networking Hardware Devices", "An installer is setting up a security camera in a ceiling location where there are no nearby electrical power outlets. Which technology allows a compatible network switch to supply electrical power directly through standard Ethernet cabling?", ["Power over Ethernet (PoE)", "Virtual Local Area Network (VLAN)", "Digital Subscriber Line (DSL) modulation", "Network Interface Card port flapping"], 0, "PoE injects electrical power along with standard network data over twisted-pair copper cables, eliminating the need for local power outlets at terminal locations.");
+        addQ(2, "2.0 Networking", "2.6 SOHO Configuration", "A workstation boots up and cannot connect to any internal file shares. When the technician checks the network status, they find the system has been assigned an IP address of 169.254.11.44. What does this address indicate?", ["The system could not contact a DHCP server", "The system is connected to a public fiber network", "The network gateway has an overlapping subnet mask", "A static IPv6 mapping has completed successfully"], 0, "An address starting with 169.254.X.X indicates an Automatic Private IP Addressing (APIPA) assignment, which happens when a system is configured for dynamic addressing but cannot contact a DHCP server.");
+        addQ(2, "2.0 Networking", "2.7 Internet Connections and Networks", "A remote research outpost needs to establish an internet link. The area has no physical copper or fiber infrastructure available, and there are no nearby cellular towers. Which internet connection type is best suited for this location?", ["Satellite", "Digital Subscriber Line (DSL)", "Cable modem broadband", "Wireless ISP (WISP) towers"], 0, "Satellite internet connection links use orbital satellite arrays, making them perfect for remote areas that lack physical ground-based infrastructure.");
+        addQ(2, "2.0 Networking", "2.7 Internet Connections and Networks", "An enterprise wants to connect its primary corporate office building with a branch facility located across the country over a secure, encrypted tunnel through the public internet. Which network configuration should be implemented?", ["Virtual Private Network (VPN)", "Storage Area Network (SAN)", "Personal Area Network (PAN)", "Metropolitan Area Network (MAN)"], 0, "A VPN creates an encrypted tunnel across public networks, allowing distant offices to securely communicate as if they were on the same local network.");
+        addQ(2, "2.0 Networking", "2.8 Networking Tools", "A network technician needs to terminate an unshielded twisted pair (UTP) network cable by attaching an RJ45 modular connector plug onto the exposed copper wires. Which tool should the technician use?", ["Crimper", "Toner probe", "Punchdown tool", "Loopback plug"], 0, "A crimper mechanically compresses plastic modular plugs onto a cable's copper wires, locking the pins into place for a solid connection.");
+        addQ(2, "2.0 Networking", "2.8 Networking Tools", "A technician wants to trace a hidden network cable through a wall from an office desk jack back to the central patch panel inside the wiring closet. Which tool combination should be used?", ["Toner and Probe", "Crimper and Wire Stripper", "Cable tester and Loopback plug", "Wi-Fi analyzer and Network TAP"], 0, "A toner applies an electrical audio signal to a cable, allowing a technician to use an inductive probe to hear and trace the path of the hidden wire.");
+        addQ(2, "2.0 Networking", "2.1 Ports and Protocols", "An IT support representative needs to configure a user's local email client application to download their messages from a central mail server. The client must download a copy of the messages but preserve the originals on the server, allowing access from multiple devices. Which protocol should be used?", ["IMAP (Port 143)", "POP3 (Port 110)", "Telnet (Port 23)", "HTTPS (Port 443)"], 0, "IMAP (Internet Message Access Protocol) stores email messages on a central server and syncs them across multiple client devices, using port 143 by default.");
+        addQ(2, "2.0 Networking", "2.2 Wireless Networking", "A technician is configuring a SOHO router and needs to choose a wireless channel width that will maximize throughput performance on a 5GHz network while accepting the risk of increased signal overlap. Which channel width setting should they choose?", ["80MHz", "20MHz", "10MHz", "5MHz"], 0, "Wider channels (like 80MHz) bundle multiple standard 20MHz frequencies together to increase total bandwidth and data transmission speeds.");
+        addQ(2, "2.0 Networking", "2.3 Networked Host Services", "An organization implements a central system that collects, organizes, and stores automated system status messages and security log alerts from routers, firewalls, and servers across the entire enterprise. What service role is this?", ["Syslog server", "Print server", "Mail server", "Authentication server"], 0, "A Syslog server acts as a central repository for system log messages, helping administrators monitor network event data from a single console.");
+        addQ(2, "2.0 Networking", "2.5 Networking Hardware Devices", "A network administrator wants to filter incoming traffic and block unauthorized data packets from entering the corporate data center network based on a set of predefined security rules. Which device should be deployed?", ["Firewall", "Patch panel", "Unmanaged switch", "PoE injector"], 0, "A firewall inspects, filters, and blocks incoming and outgoing network traffic based on configured security access rules.");
+        addQ(2, "2.0 Networking", "2.6 SOHO Configuration", "A technician is configuring a small office router. They want to ensure that all local computers can share a single public IP address provided by the internet service provider when accessing external web resources. Which mechanism handles this routing task?", ["Network Address Translation (NAT)", "Automatic Private IP Addressing (APIPA)", "DHCP Exclusion Pool scoping", "DNS AAAA IPv6 record mapping"], 0, "NAT translates private local IP addresses into a single public IP address, allowing multiple internal host devices to share an internet connection.");
+
+        // ==================== DOMAIN 3.0: HARDWARE (20 QUESTIONS) ====================
+        addQ(3, "3.0 Hardware", "3.1 Display Components", "A graphics designer wants to purchase a monitor that provides the most accurate color reproduction, deepest black levels, and widest viewing angles available for their studio workstation. Which display panel technology should they choose?", ["OLED", "Twisted Nematic (TN)", "Vertical Alignment (VA)", "Legacy LCD with inverter"], 0, "OLED technology controls light emission at the individual pixel level, providing exceptional contrast ratios, true blacks, and superior color accuracy.");
+        addQ(3, "3.0 Hardware", "3.2 Cable Types and Connectors", "An installer is routing network cables above a dropped ceiling in an office building's HVAC air return space. To comply with local fire safety building codes, which cable type must be used?", ["Plenum-rated cable", "Direct burial copper", "Coaxial shielded cable", "Unshielded PVC twisted pair"], 0, "Plenum-rated cables are wrapped in a fire-resistant plastic jacket that produces minimal smoke and toxic fumes if it catches fire, making them mandatory for air handling spaces.");
+        addQ(3, "3.0 Hardware", "3.2 Cable Types and Connectors", "A technician is connecting a modern high-performance external storage enclosure to an engineering workstation. The connection must support data transfer speeds up to 40 Gbps and deliver power to the external device over the same cable. Which cable standard should be used?", ["Thunderbolt 4 / USB4", "External SATA (eSATA)", "Serial RS-232 DB9", "USB 2.0 micro cable"], 0, "Modern Thunderbolt connections use a USB-C interface to deliver data transfer speeds up to 40 Gbps along with integrated power delivery.");
+        addQ(3, "3.0 Hardware", "3.3 RAM Characteristics", "A server administrator is ordering memory replacements for a database cluster. The server requires RAM that can automatically detect and correct single-bit memory data errors in real time to prevent corporate system crashes. Which type of memory should be ordered?", ["Error-Correcting Code (ECC) RAM", "Non-ECC SODIMM modules", "Dual-channel DDR3 non-buffered", "High-frequency gaming unbuffered memory"], 0, "ECC memory contains specialized internal circuitry that identifies and corrects internal data errors, providing the stability needed for enterprise environments.");
+        addQ(3, "3.0 Hardware", "3.4 Storage Devices", "An enterprise data center requires a highly resilient drive configuration for a main file storage server. The setup must survive the simultaneous failure of two hard drives without losing any data. Which RAID configuration should be implemented?", ["RAID 6", "RAID 0", "RAID 1", "RAID 5"], 0, "RAID 6 uses block-level striping with dual distributed parity blocks across the drive array, providing fault tolerance that can handle two concurrent disk failures.");
+        addQ(3, "3.0 Hardware", "3.5 Motherboards, CPUs, and Expansion Cards", "A technician is building a specialized, compact computer for a home theater cabinet. The chassis space is extremely limited, requiring a small motherboard format that measures 6.7 by 6.7 inches. Which form factor should be chosen?", ["Mini-ITX", "ATX full profile", "microATX board", "Advanced Technology Extended layout"], 0, "Mini-ITX motherboards use a standard compact size of 170mm by 170mm (6.7 inches), making them perfect for small form factor computer builds.");
+        addQ(3, "3.0 Hardware", "3.5 Motherboards, CPUs, and Expansion Cards", "A desktop user wants to configure their computer to support full-disk hardware encryption. They need to ensure the system will verify boot code integrity before loading the operating system. Which motherboard security component must be enabled in the BIOS/UEFI settings?", ["Trusted Platform Module (TPM)", "Secure Boot configuration wrapper", "Virtualization extensions support (Intel VT-x / AMD-V)", "Chassis temperature monitoring sensors"], 0, "A TPM chip securely stores cryptographic keys and certificates, providing hardware-level authentication and full-disk encryption validation capabilities.");
+        addQ(3, "3.0 Hardware", "3.6 Power Supplies", "A technician is upgrading a workstation with a high-end dedicated video card that requires a large amount of power. The technician needs to make sure the power supply can handle the load. Which power supply specification indicates its total power output capacity?", ["Wattage rating", "Input voltage toggle (115V vs. 230V)", "Energy efficiency certification logo", "Modular cable attachment configuration"], 0, "The wattage rating indicates the maximum combined electrical power output a power supply unit can safely deliver to internal computer hardware components.");
+        addQ(3, "3.0 Hardware", "3.7 Multifunction Devices/Printers", "An IT department is deploying a shared network printer in a public office area. To comply with privacy regulations, users must scan their corporate access badges at the printer console before it will release and print their queued documents. Which configuration setting should be enabled?", ["Secured Print / User Authentication", "Duplex configuration mapping", "Printer Command Language driver tuning", "SMB network scan routing"], 0, "Secured printing holds print jobs in a temporary buffer memory queue until the authorized user authenticates locally at the printer console, preventing sensitive documents from being exposed.");
+        addQ(3, "3.0 Hardware", "3.8 Printer Maintenance", "A technician is performing scheduled maintenance on an office laser printer that has been experiencing frequent paper feed issues and faint print output. Which components are typically included in a standard laser printer maintenance kit?", ["Fuser assembly, pickup rollers, and separation pads", "Ink cartridges and printhead alignment alignments", "Thermal paper rolls and print element cleaners", "Impact ribbons and print wire pins"], 0, "Standard laser printer maintenance kits include components that wear down over time, such as the fuser assembly, transfer rollers, and pickup separation rollers.");
+        addQ(3, "3.0 Hardware", "3.1 Display Components", "A technician is troubleshooting a laptop screen that remains extremely dim, even when the brightness settings are turned up to 100%. The image on the screen is faintly visible when a flashlight is shined directly onto the panel. Which component has failed?", ["Inverter or backlight assembly", "Touch screen digitizer link", "Color gamut profile software", "Refresh rate controller logic"], 0, "The inverter converts low-voltage DC power to high-voltage AC power to light legacy backlights. If it fails, the display will lose its illumination while the underlying LCD screen continues to display an image.");
+        addQ(3, "3.0 Hardware", "3.2 Cable Types and Connectors", "A technician needs to connect an old desktop computer to a legacy analog CRT monitor that only has a 15-pin three-row D-shell interface connector port. Which video cable interface should be used?", ["VGA", "HDMI", "DisplayPort", "DVI-D"], 0, "VGA (Video Graphics Array) uses a standard 15-pin, three-row, blue D-subminiature connector to transmit analog video signals to legacy monitors.");
+        addQ(3, "3.0 Hardware", "3.3 RAM Characteristics", "A technician wants to upgrade the memory on a compact, small form factor office laptop. Which physical RAM form factor must be used?", ["SODIMM", "DIMM", "ECC Buffered module", "Desktop DDR5 module"], 0, "SODIMMs (Small Outline Dual In-line Memory Modules) are physically smaller memory modules designed specifically for space-constrained laptops and small form factor computers.");
+        addQ(3, "3.0 Hardware", "3.4 Storage Devices", "A workstation requires an internal storage upgrade that provides high-speed data transfer performance. The drive must connect directly to the motherboard's PCIe bus to avoid SATA controller performance bottlenecks. Which interface standard should the drive use?", ["NVMe Express", "SATA III interface link", "SAS Small Computer interface", "Magnetic spindle format"], 0, "NVMe (Non-Volatile Memory Express) is an open storage interface protocol designed specifically to access solid-state drives directly over high-speed PCIe lanes.");
+        addQ(3, "3.0 Hardware", "3.5 Motherboards, CPUs, and Expansion Cards", "A system builder is mounting an Intel CPU into a motherboard socket. They notice that the socket interface has a field of physical vertical pins sticking up from the board, while the underside of the processor chip has flat gold landing pads. What type of socket interface is this?", ["LGA (Land Grid Array)", "PGA (Pin Grid Array)", "Multisocket architecture board", "ARM core configuration layout"], 0, "An LGA socket features physical contact pins built directly onto the motherboard socket grid, rather than on the processor package itself.");
+        addQ(3, "3.0 Hardware", "3.6 Power Supplies", "A technician is constructing a custom computer system and wants to minimize cable clutter inside the chassis. They want to ensure they only connect the internal power cords that are actually needed for the installed components. What type of power supply should they install?", ["Modular power supply", "Redundant power array supply", "Stateless fixed-cord supply", "Energy-efficient 24-pin supply"], 0, "Modular power supplies allow builders to attach or detach individual power cable bundles as needed, optimizing internal airflow and cable management.");
+        addQ(3, "3.0 Hardware", "3.7 Multifunction Devices/Printers", "An administrator wants to configure a multi-function office printer to send scanned document files directly to an internal corporate network file share folder. Which network protocol standard should be used to establish this file transmission path?", ["SMB (Server Message Block)", "PCL (Printer Command Language)", "PostScript script protocol", "Syslog protocol logging"], 0, "SMB is a network file sharing protocol that allows a printer to transmit scanned document files directly to folders on a remote server or workstation.");
+        addQ(3, "3.0 Hardware", "3.8 Printer Maintenance", "A retail cash register printer outputs completely blank white receipts during customer checkout transactions. The cashier confirms that the paper rolls were replaced recently, and the internal feed motor is working normally. What is the most likely cause of this issue?", ["The thermal paper roll was installed upside down", "The impact ribbon has run out of ink", "The inkjet printhead nozzles are clogged with dust", "The laser toner drum has lost its electrical charge"], 0, "Thermal printers use chemically treated paper that darkens when exposed to heat on one specific side. If the roll is installed backward, the heating element will contact the non-reactive side, resulting in blank prints.");
+        addQ(3, "3.0 Hardware", "3.4 Storage Devices", "A technician is installing two matching hard drives into an office workstation. The user wants to combine the drives into a single logical volume that maximizes performance by writing data blocks across both drives simultaneously, without any data redundancy. Which RAID level fits this requirement?", ["RAID 0", "RAID 1", "RAID 5", "RAID 10"], 0, "RAID 0 uses data striping across multiple drives to maximize performance, but it provides no fault tolerance or data redundancy.");
+        addQ(3, "3.0 Hardware", "3.2 Cable Types and Connectors", "A technician is connecting an internal hard drive to a modern computer motherboard. Which cable standard handles high-speed internal drive data connections using a thin 7-pin data connector interface?", ["SATA", "Molex", "eSATA", "VGA"], 0, "SATA (Serial Advanced Technology Attachment) cables use a thin, flexible 7-pin data connector to link internal storage drives directly to the motherboard controller.");
+
+        // ==================== DOMAIN 4.0: VIRTUALIZATION AND CLOUD COMPUTING (10 QUESTIONS) ====================
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.1 Virtualization Concepts", "A software developer wants to test a suspicious software file inside an isolated virtual machine to see if it contains malware, without risking infection to their host computer's operating system. What virtualization use case does this represent?", ["Sandbox environment", "Application virtualization packaging", "Cross-platform operating system simulation", "Virtual Desktop Infrastructure deployment"], 0, "A sandbox environment provides an isolated virtual space to execute untrusted code or test applications without risking damage to production systems.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.1 Virtualization Concepts", "A system engineer is deploying a bare-metal virtualization platform directly onto a server's physical hardware architecture. The virtualization software must manage virtual machine resource access directly, without running on top of an underlying host operating system layer. What type of hypervisor is this?", ["Type 1 Hypervisor", "Type 2 Hypervisor", "Container runtime engine", "Virtual Desktop Infrastructure (VDI) client"], 0, "Type 1 hypervisors (bare-metal) install directly on top of physical host hardware, providing high efficiency and security compared to hosted Type 2 hypervisors.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.2 Cloud Computing Concepts", "An organization utilizes an online customer service platform where employees access software tools through a web browser interface. The cloud software provider completely manages the underlying infrastructure, server hardware updates, and database application patches. What cloud model is this?", ["Software as a Service (SaaS)", "Infrastructure as a Service (IaaS)", "Platform as a Service (PaaS)", "Private cloud environment"], 0, "SaaS provides a fully managed application experience over the internet, handling all underlying server maintenance and code updates for the customer.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.2 Cloud Computing Concepts", "A startup company needs to provision network routing layers, storage spaces, and empty virtual server instances in the cloud. The company's developers will have complete control over installing and configuring their own custom operating systems and web applications. What cloud service model should be used?", ["Infrastructure as a Service (IaaS)", "Software as a Service (SaaS)", "Platform as a Service (PaaS)", "Community cloud framework"], 0, "IaaS delivers fundamental compute, storage, and networking resources on demand, leaving operating system configuration and application installation under the customer's control.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.2 Cloud Computing Concepts", "During a seasonal sales event, an online shopping application automatically spins up 10 additional web server instances to handle a sudden surge in customer traffic. Once the traffic levels drop back to normal, the application automatically tears down the extra instances to save money. What cloud characteristic is this?", ["Elasticity", "Multitenancy", "Resource pooling", "File synchronization"], 0, "Elasticity allows a cloud environment to dynamically scale resource allocations up or down in real time to match fluctuating workload demands.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.1 Virtualization Concepts", "A development team wants to deploy application code inside isolated user spaces that share the host operating system kernel directly, rather than booting a full virtual guest operating system for each instance. What technology should the team use?", ["Containers", "Type 2 hosted hypervisors", "Virtual Desktop Infrastructure (VDI)", "Cross-platform emulator software"], 0, "Containers allow microservices to run in isolated user spaces that share the host system's operating system kernel, making them lightweight and highly performant.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.2 Cloud Computing Concepts", "Four regional hospital groups build a shared cloud infrastructure data center to coordinate patient care and share medical data metrics. The platform's access permissions are restricted exclusively to these participating organizations, who share common operational and regulatory compliance goals. What cloud deployment model is this?", ["Community Cloud", "Public Cloud", "Private Cloud", "Hybrid Cloud"], 0, "A community cloud is a shared infrastructure model restricted to a specific group of organizations that have shared concerns, missions, or compliance mandates.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.1 Virtualization Concepts", "A company wants to secure its data services by running legacy applications inside a virtual machine that can be quickly rolled back to a clean state using saved system images if an incident occurs. What capability should be used?", ["Snapshots", "Resource reuse allocations", "Type 2 sandboxing tools", "Multitenant ingress filtering"], 0, "Snapshots preserve a virtual machine's complete state at a specific moment, allowing administrators to quickly revert back to that functional state if an update or application fails.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.2 Cloud Computing Concepts", "A software team wants to build a application. They do not want to manage server infrastructure, operating system configurations, or network layers. They just want a cloud environment where they can upload their raw code and connect it to a database. Which service model fits best?", ["Platform as a Service (PaaS)", "Infrastructure as a Service (IaaS)", "Software as a Service (SaaS)", "Private dedicated infrastructure"], 0, "PaaS provides a managed framework and runtime environment where developers can deploy code without worrying about managing the underlying operating system or server hardware.");
+        addQ(4, "4.0 Virtualization and Cloud Computing", "4.1 Virtualization Concepts", "An application runs inside a hosted Type 2 hypervisor environment. A technician needs to verify that the virtual machine can pull its own independent IP address from the physical office router, rather than sharing the host computer's local network interface configuration. Which network mode should be used?", ["Bridged networking mode", "NAT translation mode", "Host-only isolation mode", "Internal sandbox configuration"], 0, "Bridged networking attaches the virtual machine's network interface directly to the physical network segment, allowing it to request its own unique IP address from the local DHCP server.");
+
+        // ==================== DOMAIN 5.0: HARDWARE AND NETWORK TROUBLESHOOTING (22 QUESTIONS) ====================
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.1 Motherboards, RAM, CPUs, and Power", "A computer boots up, but the screen remains blank and the motherboard outputs a series of short audible beep codes before stopping the boot process. Which tool or method should the technician use to diagnose this issue?", ["Review POST beep code definitions in the user manual", "Run an OS-based system performance analysis log", "Check the hard drive's S.M.A.R.T. health data logs", "Reinstall the printer queue driver software packages"], 0, "Motherboard POST beep codes signal hardware initialization failures before the video display system initializes. Reviewing the vendor's beep code table helps pinpoint the failed component.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.1 Motherboards, RAM, CPUs, and Power", "A server administrator opens a computer case during an inspection and notices that several cylindrical capacitors on the motherboard have bulging tops and are leaking a crusty brown residue. What system symptom is typically caused by this issue?", ["Intermittent random shutdowns or boot failures", "Slow read/write times on internal solid-state drives", "Distorted audio output through peripheral speakers", "Incorrect time configurations inside the system clock"], 0, "Swollen or leaking capacitors disrupt stable electrical power delivery to motherboard components, causing system instability and random reboots.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.2 Drive and RAID Issues", "A user reports that their office workstation has become sluggish. When opening files, the computer case emits a loud, repetitive clicking sound. The system monitoring software also logs multiple sector read retry errors. What is the most likely cause of this issue?", ["Failing magnetic hard disk drive (HDD)", "Overheating central processing unit (CPU) cores", "Corrupted print server software queue threads", "Swollen lithium-ion laptop battery casing"], 0, "A loud clicking sound (the 'click of death') indicates a mechanical failure in a hard drive's read/write head assembly, signaling an imminent drive crash.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.2 Drive and RAID Issues", "A server administrator receives an active alert stating that a RAID 5 storage array is operating in a degraded state. A status LED on the storage enclosure shows a solid amber light. What does this status indicate?", ["A single hard drive has failed in the array", "The entire data array has been deleted", "The RAID controller firmware is out of support", "The backup power supply unit has overheated"], 0, "RAID 5 can survive a single drive failure without losing data by using distributed parity, but it will operate in a degraded state until the failed drive is replaced.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.3 Video, Projector, and Display Issues", "An office user connects a laptop to a conference room projector. The projector lens outputs a bright light, but displays a large message stating 'No Input Source Detected'. Which action should the technician take first?", ["Verify the input source channel setting on the projector", "Replace the internal projection lightbulb element", "Adjust the local refresh rate settings in the OS", "Calibrate the interactive touch screen digitizer link"], 0, "A 'No Input Source Detected' message means the projector is powered on but is not receiving a video signal on its currently selected input channel.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.3 Video, Projector, and Display Issues", "A user notices that after displaying an accounting spreadsheet on an older office monitor for several hours, a faint outline of the spreadsheet lines remains visible on the screen even after closing the application. What display issue is this?", ["Display burn-in", "Dead pixel array failure", "Incorrect video input source matching", "Burnt-out backlight inverter element"], 0, "Display burn-in happens when a static image is left on a screen for an extended period, causing permanent or semi-permanent ghosting on the display panel.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.4 Mobile Device Issues", "A smartphone user reports that their device screen is lifting up out of its aluminum frame chassis. The phone has also been experiencing charging issues and shuts down randomly. What is the most likely cause of this physical distortion?", ["The internal lithium battery has swollen", "The screen digitizer has lost its calibration", "Malware is over-utilizing phone memory resources", "The glass panel has experienced severe liquid damage"], 0, "Defective or old lithium-ion batteries can swell due to gas buildup, creating internal pressure that pushes the screen out of the device frame and posing a fire hazard.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.4 Mobile Device Issues", "A tablet user reports that when they type on the device's screen, the cursor highlights letters two inches to the left of where their finger actually taps. Which troubleshooting step should be performed to fix this issue?", ["Run the touch screen calibration utility", "Replace the physical display inverter module", "Uninstall all recently updated application tools", "Clean the external glass with a dry microfiber cloth"], 0, "Calibrating the digitizer resets the alignment mapping between the physical touch screen panel and the coordinate system used by the operating system.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.5 Network Issues", "A desktop user can connect to shared folders inside the local office network but cannot access any external websites on the internet. Which network configuration parameter should the technician inspect first?", ["The Default Gateway address", "The system's physical MAC address", "The local DHCP lease duration limit", "The loopback adapter protocol configuration"], 0, "The default gateway is the local router interface that handles traffic bound for external networks. If it is misconfigured, local communication will work but internet access will fail.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.5 Network Issues", "An office workstation experiences slow file download speeds. The technician hooks up a network tester to the wall jack and discovers that the network link is constantly dropping and reconnecting, a symptom known as port flapping. What is a common physical cause of this issue?", ["A damaged or poorly crimped network cable", "An incorrect DNS mail exchanger record mapping", "An APIPA address assignment error on the host", "An active software firewall rule block parameter"], 0, "Port flapping is often caused by physical layer issues, such as a loose or damaged network cable connector or a faulty switch port pin.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.6 Printer Issues", "A multi-function laser printer starts outputting pages that have a dark vertical line running all the way down the page. The line appears in the exact same location on every document. Which component is the most likely cause of this issue?", ["A scratched or damaged photosensitive imaging drum", "A worn-out paper pickup feed roller pad", "An incorrect page orientation setting in the driver", "A frozen print spooler queue software service"], 0, "A vertical line on a laser print job means the photosensitive drum has been scratched or contaminated, causing it to transfer toner continuously along that line.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.6 Printer Issues", "A company print queue stops processing documents. When users send new print jobs, the documents accumulate in the queue status list as 'Pending', but the physical printer remains completely silent. Which action should the technician take first?", ["Restart the print spooler service on the host computer", "Swap out the printer's interface controller board", "Re-align the internal inkjet printhead nozzles", "Replace the printer's network interface card"], 0, "Restarting a frozen print spooler service clears stuck data streams and allows the print subsystem to resume sending print jobs to the printer.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.1 Motherboards, RAM, CPUs, and Power", "A computer boots up normally, but after running a resource-heavy video rendering application for 10 minutes, the system suddenly shuts down completely without throwing any error messages. The system will not reboot immediately until it cools down for a few minutes. What is the most likely cause?", ["The CPU is overheating due to poor thermal paste contact", "The system CMOS battery has lost all electrical charge", "The RAM modules have an incorrect channel configuration", "The hard drive has a high volume of corrupted sectors"], 0, "Modern processors include thermal protection mechanisms that automatically shut down the system if temperatures exceed safe limits to prevent permanent hardware damage.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.2 Drive and RAID Issues", "A desktop computer fails to boot. The screen displays an error message stating 'Bootable Device Not Found'. The technician opens the system settings and confirms that the internal hard drive is not listed in the storage device index. What should be verified first?", ["The physical drive data and power cable connections", "The operating system partition format structure", "The network gateway router address settings", "The memory channel module configuration slots"], 0, "A 'Bootable Device Not Found' error paired with a missing drive in the system settings indicates that the storage hardware is either disconnected or has lost power.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.3 Video, Projector, and Display Issues", "A technician is troubleshooting a conference room LCD monitor that displays a distorted, stretched out image. The text appears fuzzy and is difficult to read. Which setting should be adjusted to resolve this display issue?", ["Match the OS display resolution to the monitor's native resolution", "Increase the display refresh rate from 60Hz to 120Hz", "Replace the video interface cable with a shielded variant", "Adjust the panel's color gamut calibration profile"], 0, "LCD screens display the sharpest text and images when the operating system's resolution is set to match the screen's physical native pixel grid layout.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.4 Mobile Device Issues", "A user reports that their mobile phone will not charge when plugged into an office wall charger. The technician inspects the device and notices that the charging cable fits loosely inside the phone's port and falls out easily. What is the first troubleshooting step?", ["Clean out any lint or debris from the charging port", "Replace the phone's internal main circuit board", "Wipe the operating system and restore factory defaults", "Install a new high-wattage power adapter brick"], 0, "Pocket lint and debris frequently collect inside mobile charging ports, preventing charging cables from seating properly and establishing an electrical connection.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.5 Network Issues", "A technician is troubleshooting a desktop computer that has intermittent wireless connectivity issues. The connection drops randomly whenever someone uses a microwave oven in the adjacent breakroom. Which frequency adjustment should be made to resolve this interference issue?", ["Configure the wireless network to use the 5GHz band", "Switch the wireless network from WPA3 to RADIUS mode", "Lower the channel width parameter from 40MHz to 20MHz", "Configure the host system to use an APIPA IP address"], 0, "Microwave ovens operate on the 2.4GHz frequency band. Switching wireless traffic to the 5GHz band avoids this radio frequency interference entirely.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.6 Printer Issues", "An office impact dot-matrix printer is outputting text that is faded and difficult to read, although the printhead continues to move back and forth normally across the page. Which maintenance task will resolve this print quality issue?", ["Replace the printer's ink ribbon cartridge", "Apply a standard laser printer fuser kit", "Run an automated printhead nozzle cleaning cycle", "Install a fresh roll of specialized thermal paper"], 0, "Impact printers use physical pins to strike an ink ribbon against paper. As the ink on the ribbon dries out or gets used up, the printed text will look faded until the ribbon cartridge is replaced.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.1 Motherboards, RAM, CPUs, and Power", "A technician is setting up a refurbished office computer. Every time the system is unplugged from the wall outlet, it resets the system date and time back to January 1, 2015, and clears all custom boot options. Which component needs to be replaced?", ["The CR2032 CMOS battery", "The main power supply unit modules", "The primary RAM memory modules", "The internal solid-state storage drive"], 0, "The motherboard's CMOS battery supplies continuous power to the volatile memory that saves hardware configurations and clock settings when the computer is powered down.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.2 Drive and RAID Issues", "A computer technician runs a diagnostic check on a client workstation hard drive. The utility reads an active S.M.A.R.T. alert status message warning of a critical failure risk. What does this automated warning mean for the drive?", ["The drive's internal diagnostics indicate an imminent hardware failure", "The operating system file allocation table is corrupted", "The storage array requires an immediate partition re-index", "The drive controller interface cable has disconnected entirely"], 0, "S.M.A.R.T. technology monitors drive health metrics (like temperature and bad sectors) to warn users of an imminent hardware failure so they can back up their data.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.5 Network Issues", "A helpdesk analyst is troubleshooting a remote user's home network connection. The user's workstation can ping other computers on the home network but cannot connect to any external internet servers. The technician wants to verify the path data packets take to identify where the connection is dropping. Which command-line tool should be used?", ["tracert", "ipconfig /all", "netbios -a", "ping 127.0.0.1"], 0, "The `tracert` (traceroute) utility maps out the hop-by-hop network path data packets take to a destination, helping pinpoint where a routing path fails.");
+        addQ(5, "5.0 Hardware and Network Troubleshooting", "5.6 Printer Issues", "A shared office inkjet printer is outputting text documents that have horizontal white gaps running across every line of printed text. What maintenance action should be performed first?", ["Run a printhead nozzle cleaning cycle", "Replace the laser fuser heating module", "Install a fresh roll of chemically treated paper", "Clear jammed paper scraps from the separator pads"], 0, "Horizontal white lines on an inkjet print job indicate that printhead nozzles are partially clogged with dried ink, blocking ink delivery until a cleaning cycle is run.");
+
+        // Engine State Variables
+        let activeQuestions = [];
+        let cursorIdx = 0;
+        let selectedAnswers = {}; 
+        let reviewFlags = {}; 
+        let remainingSeconds = 90 * 60; // 90 minutes
+        let timerClock = null;
+
+        function startExamEngine() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('exam-header').classList.remove('hidden');
+            document.getElementById('exam-engine').classList.remove('hidden');
+
+            // Deep clone static question array configuration
+            activeQuestions = JSON.parse(JSON.stringify(staticQuestionBank));
+            
+            // Randomize the order of the questions array
+            for (let i = activeQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+            }
+
+            // Randomize multiple-choice option locations for each question
+            activeQuestions.forEach(q => {
+                let optionsList = q.options.map((opt, index) => {
+                    return { text: opt, originalIndex: index };
+                });
+                
+                for (let i = optionsList.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [optionsList[i], optionsList[j]] = [optionsList[j], optionsList[i]];
+                }
+                
+                q.options = optionsList.map(o => o.text);
+                q.keyIndex = optionsList.findIndex(o => o.originalIndex === q.keyIndex);
+            });
+
+            cursorIdx = 0;
+            selectedAnswers = {};
+            reviewFlags = {};
+            
+            renderActiveItem();
+            initiateTimerCountdown();
+        }
+
+        function initiateTimerCountdown() {
+            clearInterval(timerClock);
+            timerClock = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerClock);
+                    alert("Time expired. Submitting your responses.");
+                    processFinalSubmission();
+                }
+                
+                let mins = Math.floor(remainingSeconds / 60);
+                let secs = remainingSeconds % 60;
+                document.getElementById('timer-display').innerText = 
+                    (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+            }, 1000);
+        }
+
+        function renderActiveItem() {
+            const q = activeQuestions[cursorIdx];
+            document.getElementById('question-counter').innerText = `Question ${cursorIdx + 1} of ${activeQuestions.length}`;
+            
+            const fBtn = document.getElementById('flag-toggle');
+            if (reviewFlags[cursorIdx]) {
+                fBtn.classList.add('flagged');
+            } else {
+                fBtn.classList.remove('flagged');
+            }
+
+            const targetZone = document.getElementById('active-question-zone');
+            targetZone.innerHTML = `
+                <div class="question-meta">Domain Focus: ${q.domainName} — Objective ${q.objective}</div>
+                <div class="question-text">${q.text}</div>
+                <ul class="options-list" id="opts-list-box"></ul>
+            `;
+
+            const optsBox = document.getElementById('opts-list-box');
+            q.options.forEach((optStr, oIdx) => {
+                const li = document.createElement('li');
+                li.className = "option-item";
+                
+                const label = document.createElement('label');
+                label.className = "option-label";
+                
+                const radio = document.createElement('input');
+                radio.type = "radio";
+                radio.name = "current-choice";
+                radio.value = oIdx;
+                if (selectedAnswers[cursorIdx] === oIdx) {
+                    radio.checked = true;
+                }
+                
+                radio.onclick = () => {
+                    selectedAnswers[cursorIdx] = oIdx;
+                };
+
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(optStr));
+                li.appendChild(label);
+                optsBox.appendChild(li);
+            });
+
+            document.getElementById('prev-btn').disabled = (cursorIdx === 0);
+            document.getElementById('next-btn').innerText = (cursorIdx === activeQuestions.length - 1) ? "Review Screen" : "Next";
+        }
+
+        function navigateItem(direction) {
+            let nextStep = cursorIdx + direction;
+            if (nextStep >= 0 && nextStep < activeQuestions.length) {
+                cursorIdx = nextStep;
+                renderActiveItem();
+            } else if (nextStep === activeQuestions.length) {
+                openReviewPanel();
+            }
+        }
+
+        function toggleItemFlag() {
+            reviewFlags[cursorIdx] = !reviewFlags[cursorIdx];
+            const fBtn = document.getElementById('flag-toggle');
+            if (reviewFlags[cursorIdx]) {
+                fBtn.classList.add('flagged');
+            } else {
+                fBtn.classList.remove('flagged');
+            }
+        }
+
+        function openReviewPanel() {
+            document.getElementById('exam-engine').classList.add('hidden');
+            document.getElementById('review-panel-screen').classList.remove('hidden');
+
+            const board = document.getElementById('review-matrix-container');
+            board.innerHTML = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;"></div>`;
+            const matrixGrid = board.firstChild;
+
+            activeQuestions.forEach((q, idx) => {
+                const box = document.createElement('div');
+                box.style.padding = "12px";
+                box.style.border = "1px solid var(--border-color)";
+                box.style.borderRadius = "4px";
+                box.style.cursor = "pointer";
+                box.style.background = reviewFlags[idx] ? "#fff3cd" : "#ffffff";
+                
+                const filled = selectedAnswers[idx] !== undefined ? "Answered" : "Unanswered";
+                box.innerHTML = `<strong>Item ${idx + 1}</strong> <span style="font-size:12px; color:#555;">(${filled})</span> ${reviewFlags[idx] ? "🏳" : ""}`;
+                
+                box.onclick = () => {
+                    document.getElementById('review-panel-screen').classList.add('hidden');
+                    document.getElementById('exam-engine').classList.remove('hidden');
+                    cursorIdx = idx;
+                    renderActiveItem();
+                };
+                matrixGrid.appendChild(box);
+            });
+        }
+
+        function exitReviewPanel() {
+            document.getElementById('review-panel-screen').classList.add('hidden');
+            document.getElementById('exam-engine').classList.remove('hidden');
+            renderActiveItem();
+        }
+
+        function processFinalSubmission() {
+            clearInterval(timerClock);
+            document.getElementById('exam-header').classList.add('hidden');
+            document.getElementById('review-panel-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            let rawCorrect = 0;
+            let totalCount = activeQuestions.length;
+
+            let metrics = {
+                1: { c: 0, t: 0, lbl: "1.0 Mobile Devices" },
+                2: { c: 0, t: 0, lbl: "2.0 Networking" },
+                3: { c: 0, t: 0, lbl: "3.0 Hardware" },
+                4: { c: 0, t: 0, lbl: "4.0 Virtualization and Cloud Computing" },
+                5: { c: 0, t: 0, lbl: "5.0 Hardware and Network Troubleshooting" }
+            };
+
+            activeQuestions.forEach((q, idx) => {
+                const dId = q.domain;
+                metrics[dId].t++;
+
+                let correct = false;
+                if (selectedAnswers[idx] !== undefined && parseInt(selectedAnswers[idx]) === q.keyIndex) {
+                    correct = true;
+                    rawCorrect++;
+                    metrics[dId].c++;
+                }
+                q.isUserCorrect = correct;
+                q.userChoiceIdx = selectedAnswers[idx];
+            });
+
+            let scoreRatio = rawCorrect / totalCount;
+            let scaledPoints = Math.round(100 + (scoreRatio * 800));
+
+            document.getElementById('scaled-score-val').innerText = scaledPoints;
+            document.getElementById('scaled-score-lbl').innerText = scaledPoints;
+            document.getElementById('raw-performance-lbl').innerText = `Raw performance: ${rawCorrect}.0 / ${totalCount}.0 points (${Math.round(scoreRatio * 100)}%)`;
+
+            const badge = document.getElementById('pass-fail-badge');
+            if (scaledPoints >= 675) {
+                badge.innerText = "PASSED";
+                badge.className = "status-badge status-pass";
+            } else {
+                badge.innerText = "FAILED";
+                badge.className = "status-badge status-fail";
+            }
+
+            const rowsZone = document.getElementById('domain-performance-rows');
+            rowsZone.innerHTML = "";
+            for (let key in metrics) {
+                let d = metrics[key];
+                let dPct = d.t > 0 ? Math.round((d.c / d.t) * 100) : 0;
+                rowsZone.innerHTML += `
+                    <div class="domain-row">
+                        <div class="domain-info"><span>${d.lbl}</span><strong>${d.c}.0 / ${d.t}.0 (${dPct}%)</strong></div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${dPct}%;"></div></div>
+                    </div>
+                `;
+            }
+
+            const detailedZone = document.getElementById('detailed-breakdown-container');
+            detailedZone.innerHTML = "";
+
+            let missedCount = 0;
+            activeQuestions.forEach((q, idx) => {
+                if (q.isUserCorrect) return; 
+                missedCount++;
+
+                let selectionText = q.userChoiceIdx !== undefined ? q.options[q.userChoiceIdx] : "Unanswered / Blank";
+                let keyText = q.options[q.keyIndex];
+
+                detailedZone.innerHTML += `
+                    <div class="review-item incorrect">
+                        <p style="font-weight:bold; margin-top:0;">Missed Focus Area Element</p>
+                        <div style="font-size:13px; color:#555; margin-bottom:12px;"><strong>Objective Context:</strong> ${q.domainName} — ${q.objective}</div>
+                        <p style="font-style:italic; margin-bottom:15px;">"${q.text}"</p>
+                        <ul style="font-size:14px; margin-bottom:15px; padding-left:20px;">
+                            <li><strong>Your Selection:</strong> <span style="color:var(--fail-color);">${selectionText}</span></li>
+                            <li><strong>Correct Answer Parameter:</strong> <span style="color:var(--success-color); font-weight:bold;">${keyText}</span></li>
+                        </ul>
+                        <div class="rationale-box">
+                            <strong>Explanation:</strong> ${q.rationale}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (missedCount === 0) {
+                detailedZone.innerHTML = `<p style="color:var(--success-color); font-weight:bold; font-size:16px;">Perfect score! No missed items to evaluate.</p>`;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
